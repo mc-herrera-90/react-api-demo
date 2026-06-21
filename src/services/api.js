@@ -1,14 +1,12 @@
 const API_URL = "https://rickandmortyapi.com/api/character";
-
-async function getCharacters(page=1) {
+export async function getCharacters(page=1) {
   try {
-    const response = await fetch(`${API_URL}/${page}`);
+    const response = await fetch(`${API_URL}?page=${page}`);
     const datos = await response.json();
-    console.log(datos);
+    return datos.results;
   } catch (error) {
     console.error(error);
   }
 }
-
 getCharacters()
 
